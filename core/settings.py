@@ -33,6 +33,7 @@ ALLOWED_HOSTS = [
     '172.31.46.1',   # instance private IP
     '127.0.0.1',
     'localhost',
+    '172.31.41.144',
 ]
 
 
