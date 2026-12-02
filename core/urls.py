@@ -1,5 +1,5 @@
 from django.contrib import admin
-from django.urls import path
+from django.urls import include, path
 #from backend.groceries.views import default
 #from backend.mealplans.views import default
 from backend.users.views import (
@@ -18,7 +18,8 @@ from backend.recipes.views import (
     save_recipe_to_meal_plan,
 )
 from backend.groceries.views import (
-    grocery_page,
+    grocery_list,
+    update_grocery_prices
 )
 
 urlpatterns = [
@@ -26,6 +27,7 @@ urlpatterns = [
 
     #Login
     path("", login_page, name="login"),
+    path("", login_page, name="logout"),
 
     # Homepage
     path("home/", home_page, name="home"),
@@ -47,7 +49,9 @@ urlpatterns = [
     path("save_recipe_to_meal_plan/", save_recipe_to_meal_plan, name="save_recipe_to_meal_plan"),
 
     #Grocery List
-    path("groceries/", grocery_page, name="grocery_list", ),
+     path("update-prices/", update_grocery_prices, name="update_grocery_prices"),
+    path("list/", grocery_list, name="grocery_list"),
+    path("groceries/", include("backend.groceries.urls")),
 
     #Stores
     path("stores/", store_page, name="stores" )

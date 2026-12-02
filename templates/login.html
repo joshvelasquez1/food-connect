@@ -26,18 +26,24 @@
             </p>
 
             <!-- Login Form -->
-            <form action="{% url 'home' %}">
+                    
+            <form action="{% url 'login' %}" method="POST">
+                {% csrf_token %}
+
+                {% if error %}
+                    <div class="alert alert-danger">{{ error }}</div>
+                {% endif %}
 
                 <!-- Email -->
                 <div class="mb-3">
-                    <input type="email" class="form-control p-3"
-                           placeholder="Email" required>
+                    <input type="email" name="email" class="form-control p-3"
+                        placeholder="Email" required>
                 </div>
 
                 <!-- Password -->
                 <div class="mb-3">
-                    <input type="password" class="form-control p-3"
-                           placeholder="Password" required>
+                    <input type="password" name="password" class="form-control p-3"
+                        placeholder="Password" required>
                 </div>
 
                 <!-- Login Button -->
@@ -45,8 +51,8 @@
                         style="background-color: #ff6600;">
                     Log In
                 </button>
-
             </form>
+
 
             <!-- OR Divider -->
             <div class="d-flex align-items-center my-4">

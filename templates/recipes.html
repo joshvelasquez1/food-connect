@@ -8,8 +8,32 @@
 
     <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body>
+    <body>
+    <!-- FoodConnect Navigation Bar-->
+    <nav class="navbar navbar-expand-lg bg-light border-bottom">
+        <div class="container-fluid">
 
+        <!--Website Name-->
+        <a class="navbar-brand fw-bold" href="{% url 'home' %}">
+            Food Connect
+        </a>
+
+        <!-- Navigation Links-->
+        <div class="navbar-nav">
+            <a class="nav-link active" style="border-bottom: 3px solid orange;" href="{% url 'home' %}">Home</a>
+            <a class="nav-link" href="{% url 'recipes' %}">Recipes</a>
+            <a class="nav-link" href="{% url 'planner' %}">Meal Planner</a>
+            <a class="nav-link" href="{% url 'grocery_list' %}">Grocery List</a>
+            <a class="nav-link" href="{% url 'stores' %}">Stores</a>
+        </div>
+
+        <!-- Profile Icon -->
+        <a href="{% url 'profile' %}" class="ms-auto fs-4 text-dark">
+            <i class="bi bi-person-fill"></i>
+        </a>
+        
+        </div>
+    </nav>
     <div class="container mt-5 text-center">
 
         <h1 class="fw-bold">Find Recipes</h1>

@@ -15,6 +15,8 @@ class UserPreferences(models.Model):
 
     allergies = models.JSONField(default = list, blank = True)
 
+    favorite_foods = models.JSONField(default=list, blank=True)
+    
     weekly_model = models.DecimalField(
         max_digits = 8,
         decimal_places = 2,

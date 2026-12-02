@@ -1,0 +1,4 @@
+Retrieving logs...
+Logs were saved to /home/sadie/projects/SoftwareEngProgs/group_project/food-connect/.elasticbeanstalk/logs/261202_042044
+Logs were saved to /home/sadie/projects/SoftwareEngProgs/group_project/food-connect/.elasticbeanstalk/logs/261202_042044
+Updated symlink at /home/sadie/projects/SoftwareEngProgs/group_project/food-connect/.elasticbeanstalk/logs/latest
