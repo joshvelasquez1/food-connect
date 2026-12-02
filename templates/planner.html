@@ -18,21 +18,21 @@
     <div class="container-fluid">
 
       <!-- Website Name -->
-      <a class="navbar-brand fw-bold" href="home.html">
+      <a class="navbar-brand fw-bold" href="{% url 'home' %}">
         Food Connect
       </a>
 
       <!-- Navigation Links -->
       <div class="navbar-nav">
-        <a class="nav-link" href="home.html">Home</a>
-        <a class="nav-link" href="recipes.html">Recipes</a>
-        <a class="nav-link active" style="border-bottom: 3px solid orange;" href="planner.html">Meal Planner</a>
-        <a class="nav-link" href="grocery.html">Grocery List</a>
-        <a class="nav-link" href="stores.html">Stores</a>
+        <a class="nav-link" href="{% url 'home' %}">Home</a>
+        <a class="nav-link" href="{% url 'recipes' %}">Recipes</a>
+        <a class="nav-link active" style="border-bottom: 3px solid orange;" href="{% url 'planner' %}">Meal Planner</a>
+        <a class="nav-link" href="{% url 'grocery_list' %}">Grocery List</a>
+        <a class="nav-link" href="{% url 'stores' %}">Stores</a>
       </div>
 
       <!-- Profile Icon -->
-      <a href="profile.html" class="ms-auto fs-4 text-dark">
+      <a href="{% url 'profile' %}" class="ms-auto fs-4 text-dark">
         <i class="bi bi-person-fill"></i>
       </a>
 

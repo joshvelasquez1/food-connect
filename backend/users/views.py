@@ -8,3 +8,10 @@ def planner_page(request):
 
 def profile_page(request):
     return render(request, 'profile.html')
+
+def login_page(request):
+    return render(request, 'login.html')
+
+def store_page(request):
+    return render(request, 'stores.html')
+
