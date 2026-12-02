@@ -1,7 +1,9 @@
 from collections import defaultdict
 from datetime import date, timedelta
 from decimal import Decimal, InvalidOperation
-
+from django.contrib.admin.views.decorators import staff_member_required
+from django.shortcuts import render
+from django.db import connection
 from django.contrib.auth import authenticate, login, get_user_model
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import render, redirect
@@ -324,4 +326,47 @@ def profile_page(request):
 
     return render(request, "profile.html", {
         "selected_preferences": preferences.dietary_restrictions,
+    })
+
+#JUST FOR TESTING
+#@staff_member_required
+def database_viewer(request):
+    tables = []
+
+    with connection.cursor() as cursor:
+        cursor.execute("""
+            SELECT table_name
+            FROM information_schema.tables
+            WHERE table_schema = 'public'
+            ORDER BY table_name;
+        """)
+        all_tables = [row[0] for row in cursor.fetchall()]
+
+        table_names = [
+            table for table in all_tables
+            if table.startswith("recipes_")
+            or table.startswith("users_")
+            or table == "auth_user"
+        ]
+        selected_table = request.GET.get("table", "")
+
+        if selected_table not in table_names:
+            selected_table = table_names[0] if table_names else ""
+
+        if selected_table:
+            cursor.execute(
+                f'SELECT * FROM "{selected_table}" LIMIT 100'
+            )
+            columns = [col[0] for col in cursor.description]
+            rows = cursor.fetchall()
+
+            tables = {
+                "columns": columns,
+                "rows": rows,
+                "selected": selected_table,
+                "table_names": table_names,
+            }
+
+    return render(request, "database_viewer.html", {
+        "tables": tables
     })

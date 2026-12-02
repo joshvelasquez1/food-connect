@@ -8,6 +8,7 @@ from backend.users.views import (
     planner_page,
     store_page,
     login_page,
+    database_viewer,
 )
 from backend.recipes.views import (
     recipe_search,
@@ -54,5 +55,8 @@ urlpatterns = [
     path("groceries/", include("backend.groceries.urls")),
 
     #Stores
-    path("stores/", store_page, name="stores" )
+    path("stores/", store_page, name="stores" ),
+
+    #JUST FOR TESTING
+    path("database-viewer/", database_viewer, name="database_viewer"),
 ]

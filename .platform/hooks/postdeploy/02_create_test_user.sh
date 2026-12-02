@@ -20,10 +20,14 @@ user, created = User.objects.get_or_create(
     defaults={"email": email}
 )
 
-if created:
-    user.set_password(password)
-    user.save()
-    print("Test user created successfully!")
-else:
-    print("Test user already exists. No changes made.")
+user.email = email
+user.is_staff = True
+user.is_superuser = True
+user.is_active = True
+user.set_password(password)
+user.save()
+
+print(f"Admin account '{username}' is ready.")
+print(f"is_staff: {user.is_staff}")
+print(f"is_superuser: {user.is_superuser}")
 PY

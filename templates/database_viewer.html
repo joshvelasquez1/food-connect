@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Connect Database</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        h1 {
+            color: #e1901d;
+        }
+
+        select {
+            padding: 10px;
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background: #db9449;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f2f2f2;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Database Viewer for Testing</h1>
+
+    <p>Select a database.</p>
+
+    {% if tables.table_names %}
+        <form method="GET">
+            <select name="table" onchange="this.form.submit()">
+                {% for table in tables.table_names %}
+                    <option value="{{ table }}"
+                        {% if table == tables.selected %}selected{% endif %}>
+                        {{ table }}
+                    </option>
+                {% endfor %}
+            </select>
+        </form>
+
+        <h2>{{ tables.selected }}</h2>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        {% for column in tables.columns %}
+                            <th>{{ column }}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for row in tables.rows %}
+                        <tr>
+                            {% for value in row %}
+                                <td>{{ value|default_if_none:"" }}</td>
+                            {% endfor %}
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="{{ tables.columns|length }}">
+                                No records found.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    {% else %}
+        <p>No database tables found.</p>
+    {% endif %}
+
+</body>
+</html>

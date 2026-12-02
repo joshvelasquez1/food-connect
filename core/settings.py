@@ -29,6 +29,7 @@ DEBUG = True
 ALLOWED_HOSTS = [
     'django-env2.eba-4i2c9wvs.us-west-2.elasticbeanstalk.com',  # EB CNAME
     'awseb--AWSEB-RTZ5r5g1Zhm9-1583412787.us-west-2.elb.amazonaws.com',  # LB DNS
+    'ec2-35-162-63-122.us-west-2.compute.amazonaws.com',
     '.elasticbeanstalk.com',
     '172.31.46.1',   # instance private IP
     '127.0.0.1',
