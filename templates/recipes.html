@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,14 +11,129 @@
 <body>
 
     <div class="container mt-5 text-center">
-        <h1>Find Recipes</h1>
-        <p>Recipe search is coming soon!</p>
 
-        <a href="{% url 'home' %}" class="btn text-white"
-           style="background-color: #ff6600;">
-            Back to Home
-        </a>
+        <h1 class="fw-bold">Find Recipes</h1>
+        <p>Search for recipes by name or ingredients.</p>
+
+        <form id="recipeSearchForm" class="mt-4">
+            <div class="input-group">
+                <input type="text" id="recipeQuery" class="form-control"
+                       placeholder="Search recipes (ex. chicken)" required>
+
+                <button type="submit" class="btn text-white"
+                        style="background-color: #ff6600;">
+                    Search
+                </button>
+            </div>
+        </form>
+
+        <form id="ingredientSearchForm" class="mt-4">
+            <div class="input-group">
+                <input type="text" id="ingredientQuery" class="form-control"
+                       placeholder="Search by ingredient (ex. chicken)" required>
+
+                <button type="submit" class="btn text-white"
+                        style="background-color: #ff6600;">
+                    Find Recipes
+                </button>
+            </div>
+        </form>
+
+        <div id="message" class="mt-4"></div>
+
+        <div id="recipeResults" class="row mt-4"></div>
+
+        <div class="mt-5">
+            <a href="{% url 'home' %}" class="btn text-white"
+               style="background-color: #ff6600;">
+                Back to Home
+            </a>
+        </div>
+
     </div>
+
+    <script>
+        const recipeSearchUrl = "{% url 'recipe_search' %}";
+        const ingredientSearchUrl = "{% url 'recipe_ingredient_search' %}";
+
+        const results = document.getElementById("recipeResults");
+        const message = document.getElementById("message");
+
+        async function searchRecipes(url) {
+            results.innerHTML = "";
+            message.innerHTML = "Searching...";
+
+            try {
+                const response = await fetch(url);
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || "Search failed.");
+                }
+
+                message.innerHTML = "";
+
+                if (!data.recipes || data.recipes.length === 0) {
+                    message.innerHTML = "No recipes found.";
+                    return;
+                }
+
+                data.recipes.forEach(recipe => {
+                    const card = document.createElement("div");
+                    card.className = "col-md-4 mb-4";
+
+                    const name = recipe.name || recipe.title || "Recipe";
+                    const image = recipe.image || recipe.thumbnail || "";
+
+                    card.innerHTML = `
+                        <div class="card h-100">
+                            ${image ? `<img src="${image}" class="card-img-top" alt="Recipe" style="height: 200px; object-fit: cover;">` : ""}
+                            <div class="card-body">
+                                <h5 class="card-title"></h5>
+                                <button class="btn text-white" style="background-color: #ff6600;" type="button">
+                                    View Recipe
+                                </button>
+                            </div>
+                        </div>
+                    `;
+
+                    card.querySelector(".card-title").textContent = name;
+
+                    const button = card.querySelector("button");
+                    button.addEventListener("click", () => {
+                        if (recipe.id) {
+                            window.location.href = `/recipes/${recipe.id}/view/`;                        }
+                    });
+
+                    results.appendChild(card);
+                });
+
+            } catch (error) {
+                message.innerHTML = error.message;
+            }
+        }
+
+        document.getElementById("recipeSearchForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const query = document.getElementById("recipeQuery").value.trim();
+
+            if (query) {
+                searchRecipes(`${recipeSearchUrl}?q=${encodeURIComponent(query)}`);
+            }
+        });
+
+        document.getElementById("ingredientSearchForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const ingredient = document.getElementById("ingredientQuery").value.trim();
+
+            if (ingredient) {
+                searchRecipes(`${ingredientSearchUrl}?ingredient=${encodeURIComponent(ingredient)}`);
+            }
+        });
+    </script>
 
 </body>
 </html>
+```

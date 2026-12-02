@@ -2,7 +2,7 @@ import requests
 from django.http import JsonResponse
 from django.views.decorators.http import require_GET
 from .services import search_recipes_by_ingredient, get_recipe_by_id
-
+from django.shortcuts import render
 from .services import search_recipes, format_recipe
 
 
@@ -69,3 +69,25 @@ def recipe_detail(request, recipe_id):
             {"error": "Could not retrieve recipe details. Please try again."},
             status=502,
         )
+def recipe_detail_page(request, recipe_id):
+    try:
+        recipe = get_recipe_by_id(recipe_id)
+
+        if not recipe:
+            return render(request, "recipes.html")
+
+        return render(
+            request,
+            "recipe_detail.html",
+            {"recipe": format_recipe(recipe)}
+        )
+
+    except (requests.RequestException, ValueError):
+        return render(request, "recipes.html")
+
+def recipes_page(request):
+    return render(request, "recipes.html")
+
+def save_recipe_to_meal_plan(request):
+    return render(request, "recipes.html")
+    

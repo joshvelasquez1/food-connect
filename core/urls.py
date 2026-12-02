@@ -13,6 +13,9 @@ from backend.recipes.views import (
     recipe_search,
     recipe_ingredient_search,
     recipe_detail,
+    recipes_page,
+    recipe_detail_page,
+    save_recipe_to_meal_plan,
 )
 from backend.groceries.views import (
     grocery_page,
@@ -25,21 +28,27 @@ urlpatterns = [
     path("", login_page, name="login"),
 
     # Homepage
-    path("/home", home_page, name="home"),
+    path("home/", home_page, name="home"),
 
     # User pages
     path("profile-page/", profile_page, name="profile"),
     path("home-page/planner/", planner_page, name="planner"),
 
     # Recipe API
-    path("api/recipes", recipe_search, name="recipes"),
-    path("api/recipes/search/", recipe_search, name="recipe_search"),
-    path("api/recipes/ingredient/", recipe_ingredient_search, name="recipe_ingredient_search"),
-    path("api/recipes/<int:recipe_id>/", recipe_detail, name="recipe_detail"),
+    path("recipes/", recipes_page, name="recipes"),
+    path("recipes/search/", recipe_search, name="recipe_search"),
+    path("recipes/ingredient/", recipe_ingredient_search, name="recipe_ingredient_search"),
+    path("recipes/<int:recipe_id>/", recipe_detail, name="recipe_detail"),
+    path(
+        "recipes/<int:recipe_id>/view/",
+        recipe_detail_page,
+        name="recipe_detail_page",
+    ),
+    path("save_recipe_to_meal_plan/", save_recipe_to_meal_plan, name="save_recipe_to_meal_plan"),
 
     #Grocery List
-    path("api/groceries", grocery_page, name="grocery_list", ),
+    path("groceries/", grocery_page, name="grocery_list", ),
 
     #Stores
-    path("api/stores", store_page, name="stores" )
+    path("stores/", store_page, name="stores" )
 ]
