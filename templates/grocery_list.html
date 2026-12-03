@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FoodConnect - Home</title>
+
+  <!-- Bootstrap 5 CSS-->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"> 
+<style>
+        @media print {
+            button, a {
+                display: none !important;
+            }
+
+            body {
+                background: white !important;
+            }
+
+            .card {
+                border: none !important;
+                box-shadow: none !important;
+            }
+
+            input[type="checkbox"] {
+                appearance: none;
+                -webkit-appearance: none;
+                border: 1px solid black !important;
+                width: 18px;
+                height: 18px;
+                display: inline-block;
+                margin-right: 8px;
+                background: white !important;
+            }
+        }
+    </style>
+</head>
+</head>
+<body>
+  
+  <!-- FoodConnect Navigation Bar-->
+   <nav class="navbar navbar-expand-lg bg-light border-bottom">
+    <div class="container-fluid">
+
+      <!--Website Name-->
+      <a class="navbar-brand fw-bold" href="{% url 'home' %}">
+        Food Connect
+      </a>
+
+      <!-- Navigation Links-->
+      <div class="navbar-nav">
+        <a class="nav-link" href="{% url 'home' %}">Home</a>
+        <a class="nav-link" href="{% url 'recipes' %}">Recipes</a>
+        <a class="nav-link" href="{% url 'planner' %}">Meal Planner</a>
+        <a class="nav-link active" style="border-bottom: 3px solid orange;" href="{% url 'home' %}">Grocery List</a>
+        <a class="nav-link" href="{% url 'stores' %}">Stores</a>
+      </div>
+
+      <!-- Profile Icon -->
+      <a href="{% url 'profile' %}" class="ms-auto fs-4 text-dark">
+        <i class="bi bi-person-fill"></i>
+      </a>
+      
+    </div>
+   </nav>
+
+<body class="bg-light">
+
+<div class="container py-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1>My Grocery List</h1>
+        <button onclick="window.print()" class="btn btn-primary", style="background-color: orange;border: none; padding: 10px 1px; outline: none; margin: 10px">
+            Print Items
+        </button>
+    </div>
+
+    {% if meal_plan %}
+
+        <p class="text-muted">
+            Meal plan week starting {{ meal_plan.week_start }}
+        </p>
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+
+                <h4 class="mb-3">Shopping Items</h4>
+
+                {% for item in grocery_items %}
+
+                    <div class="d-flex justify-content-between align-items-center border-bottom py-3">
+
+                        <div class="d-flex align-items-center gap-3">
+
+                            <input type="checkbox"
+                                class="form-check-input print-select"
+                                style="width: 20px; height: 20px;">
+                            <div>
+                                <strong>{{ item.ingredient.name }}</strong>
+
+                                <p class="mb-0 text-muted">
+                                    {{ item.quantity }} {{ item.unit }}
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <div class="text-end">
+
+                            {% for price in grocery_prices %}
+                                {% if price.ingredient_id == item.ingredient_id %}
+
+                                    <strong>${{ price.average_price }}</strong>
+
+                                    <p class="mb-0 text-muted">
+                                        per {{ price.price_unit }}
+                                    </p>
+
+                                {% endif %}
+                            {% endfor %}
+
+                        </div>
+
+                    </div>
+
+                {% empty %}
+
+                    <p>No ingredients have been added to this grocery list yet.</p>
+
+                {% endfor %}
+
+            </div>
+        </div>
+
+    {% else %}
+
+        <div class="alert alert-info">
+            You don't have a meal plan yet. Add recipes to your meal planner
+            to generate a grocery list.
+        </div>
+
+    {% endif %}
+
+    <a href="/" class="btn btn-outline-secondary mt-4">
+        Back to Home
+    </a>
+
+</div>
+
+</body>
+</html>
