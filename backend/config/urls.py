@@ -1,6 +1,6 @@
 from django.contrib import admin
 from django.urls import path
-from recipes.views import (
+from backend.recipes.views import (
     recipe_search,
     recipe_ingredient_search,
     recipe_detail,
